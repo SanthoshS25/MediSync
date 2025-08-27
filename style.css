@@ -1,0 +1,94 @@
+/* Dashboard Layout */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Doctor Information */
+.doctor-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f0f8ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.doctor-info p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2e5dcc;
+}
+
+/* New Patient Button */
+.add-patient-btn {
+    background: #407BFF;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-patient-btn:hover {
+    background: #2e5dcc;
+}
+
+/* Patients Table */
+.patients-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.patients-table th, .patients-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.patients-table th {
+    background: #407BFF;
+    color: white;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.patients-table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-container {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .doctor-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .patients-table th, .patients-table td {
+        padding: 10px;
+    }
+}

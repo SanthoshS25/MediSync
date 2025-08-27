@@ -1,0 +1,211 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Welcome to your dashboard!</h1>
+</body>
+</html> -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                // Fetch doctor details from backend
+                const doctorResponse = await fetch("http://localhost:5000/doctor-details");
+                const doctorData = await doctorResponse.json();
+                document.getElementById("doctor-name").innerText = doctorData.name;
+                document.getElementById("hospital-address").innerText = doctorData.hospital;
+
+                // Fetch recent patients
+                const patientsResponse = await fetch("http://localhost:5000/recent-patients");
+                const patientsData = await patientsResponse.json();
+
+                const tableBody = document.getElementById("patients-table-body");
+                tableBody.innerHTML = ""; // Clear previous content
+
+                patientsData.forEach(patient => {
+                    const row = `
+                        <tr>
+                            <td>${patient.name}</td>
+                            <td>${patient.dateOfVisit}</td>
+                            <td>${patient.purpose}</td>
+                            <td>${patient.medication}</td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        });
+
+        async function addNewPatient() {
+            const name = prompt("Enter Patient Name:");
+            const dateOfVisit = prompt("Enter Date of Visit (YYYY-MM-DD):");
+            const purpose = prompt("Enter Purpose of Visit:");
+            const medication = prompt("Enter Medication Given:");
+
+            if (name && dateOfVisit && purpose && medication) {
+                const response = await fetch("http://localhost:5000/add-patient", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, dateOfVisit, purpose, medication })
+                });
+
+                if (response.ok) {
+                    alert("Patient added successfully!");
+                    location.reload(); // Refresh page to show updated list
+                } else {
+                    alert("Error adding patient.");
+                }
+            } else {
+                alert("All fields are required!");
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Doctor Dashboard</h2>
+    <div class="doctor-info">
+        <p><strong>Doctor:</strong> <span id="doctor-name"></span></p>
+        <p><strong>Hospital:</strong> <span id="hospital-address"></span></p>
+    </div>
+
+    <h3>Recent Patients</h3>
+    <button onclick="addNewPatient()">New Patient +</button>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Date of Visit</th>
+                <th>Purpose</th>
+                <th>Medication Given</th>
+            </tr>
+        </thead>
+        <tbody id="patients-table-body">
+            <!-- Patient rows will be inserted dynamically
+        </tbody>
+    </table>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem("token");
+            if (!token) {
+                alert("Unauthorized access! Please log in.");
+                window.location.href = "log-in.html";
+                return;
+            }
+
+            try {
+                // Fetch doctor details
+                const doctorResponse = await fetch("http://localhost:5000/doctor-details", {
+                    headers: { Authorization: token }
+                });
+                const doctorData = await doctorResponse.json();
+
+                document.getElementById("doctor-name").innerText = `Hi, Dr. ${doctorData.doctorName}`;
+                document.getElementById("hospital-address").innerText = doctorData.hospitalAddress;
+
+                // Fetch recent patients
+                const patientsResponse = await fetch("http://localhost:5000/getPatients", {
+                    headers: { Authorization: token }
+                });
+                const patientsData = await patientsResponse.json();
+
+                const tableBody = document.getElementById("patients-table-body");
+                tableBody.innerHTML = "";
+
+                patientsData.forEach(patient => {
+                    const row = `
+                        <tr>
+                            <td>${patient.patientName}</td>
+                            <td>${patient.visitDate}</td>
+                            <td>${patient.purpose}</td>
+                            <td>${patient.medication}</td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            }
+        });
+
+        async function addNewPatient() {
+            const patientName = prompt("Enter Patient Name:");
+            const visitDate = prompt("Enter Date of Visit (YYYY-MM-DD):");
+            const purpose = prompt("Enter Purpose of Visit:");
+            const medication = prompt("Enter Medication Given:");
+
+            if (patientName && visitDate && purpose && medication) {
+                const token = localStorage.getItem("token");
+
+                const response = await fetch("http://localhost:5000/addPatient", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: token
+                    },
+                    body: JSON.stringify({ patientName, visitDate, purpose, medication })
+                });
+
+                if (response.ok) {
+                    alert("Patient added successfully!");
+                    location.reload();
+                } else {
+                    alert("Error adding patient.");
+                }
+            } else {
+                alert("All fields are required!");
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="dashboard-header">
+        <h2 id="doctor-name"></h2>
+        <h3 id="hospital-address"></h3>
+    </div>
+
+    <div class="dashboard-container">
+        <button class="add-patient-btn" onclick="addNewPatient()">Add Patient +</button>
+
+        <h3>Recent Patients</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Date of Visit</th>
+                    <th>Purpose</th>
+                    <th>Medication Given</th>
+                </tr>
+            </thead>
+            <tbody id="patients-table-body">
+                <!-- Patient rows will be inserted dynamically -->
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
+

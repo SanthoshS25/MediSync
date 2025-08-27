@@ -1,0 +1,417 @@
+
+ /* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #e0f0ff;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 20px 60px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #407BFF;
+}
+
+/* Auth Buttons with Hover Box */
+.auth {
+    display: flex;
+    gap: 15px;
+}
+
+.auth a {
+    text-decoration: none;
+    color: #fff;
+    background-color: #1a53ff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    display: inline-block;
+    text-align: center;
+}
+
+/* Box-Like Hover Effect */
+.auth a::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 16px);
+    border: 2px solid rgba(26, 83, 255, 0.5);
+    border-radius: 25px;
+    opacity: 0;
+    transition: all 0.3s ease-in-out;
+}
+
+.auth a:hover {
+    background: #0047ab;
+}
+
+.auth a:hover::before {
+    opacity: 1;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    padding: 50px 60px;
+    background: #ffffff;
+    margin: 30px;
+    border-radius: 10px;
+    overflow: hidden;
+    align-items: center;
+}
+
+.hero-left {
+    flex: 1;
+}
+
+.hero-left h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero-left h1 span {
+    color: #407BFF;
+}
+
+.hero-left p {
+    font-size: 16px;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.contact-btn {
+    text-decoration: none;
+    background: #407BFF;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: #2e5dcc;
+}
+
+/* Hero Right */
+.hero-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-right img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    background-color: #fff;
+    padding: 40px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Feature List */
+.feature-list {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.feature {
+    background-color: #1a53ff;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Center the form */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #e0f0ff;
+}
+
+/* Form box */
+.auth-box {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 350px;
+}
+
+/* Input fields */
+.auth-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+/* Submit button */
+.auth-box button {
+    background: #407BFF;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.auth-box button:hover {
+    background: #2e5dcc;
+}
+
+/* Link back to login/signup */
+.auth-box a {
+    display: block;
+    margin-top: 15px;
+    color: #407BFF;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.auth-box a:hover {
+    text-decoration: underline;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    background: #007bff;
+    color: white;
+    padding: 20px;
+    font-size: 18px;
+}
+
+.dashboard-container {
+    width: 80%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3 {
+    margin: 0;
+}
+
+.add-patient-btn {
+    background: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.add-patient-btn:hover {
+    background: #218838;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #007bff;
+    color: white;
+}
+
+/* Reset 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body 
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #e0f0ff;
+    padding: 20px;
+}
+
+/* Header 
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 20px 60px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #407BFF;
+}
+
+/* Dashboard Styles 
+.dashboard-container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Doctor Info 
+.doctor-info {
+    background: #f0f8ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+div.doctor-info p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2e5dcc;
+}
+
+/* New Patient Button 
+.add-patient-btn {
+    display: inline-block;
+    background: #407BFF;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 10px;
+}
+
+.add-patient-btn:hover {
+    background: #2e5dcc;
+}
+
+/* Patient Table 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background: white;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+table th {
+    background: #407BFF;
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Responsive Design 
+@media (max-width: 768px) {
+    .dashboard-container {
+        width: 95%;
+        padding: 15px;
+    }
+}
+
+
